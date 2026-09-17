@@ -1,0 +1,17 @@
+{
+  "name": "MKS K WAVE",
+  "short_name": "MKS K WAVE",
+  "description": "News, videos, artists and the latest K-pop wave.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07070d",
+  "theme_color": "#9b5cff",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
