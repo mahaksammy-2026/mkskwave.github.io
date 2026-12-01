@@ -1,14 +1,1959 @@
-</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MKS K WAVE</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background:
+            radial-gradient(circle at top left, #32104d 0%, transparent 35%),
+            radial-gradient(circle at bottom right, #102c4d 0%, transparent 30%),
+            #07070d;
+        color: white;
+        min-height: 100vh;
+    }
+
+    /* NAVIGATION */
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(7, 7, 13, 0.9);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid #292938;
+    }
+
+    .navbar {
+        max-width: 1200px;
+        margin: auto;
+        padding: 18px 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .logo {
+        font-size: 25px;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+    .logo span {
+        background: linear-gradient(90deg, #ff4da6, #9b5cff, #48dfff);
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    nav a {
+        color: #aaaabb;
+        text-decoration: none;
+        margin-left: 25px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: white;
+    }
+
+    /* HERO */
+    .hero {
+        max-width: 1200px;
+        margin: auto;
+        padding: 85px 25px 50px;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 8px 14px;
+        border: 1px solid #4b3565;
+        border-radius: 30px;
+        color: #d7baff;
+        background: #171023;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .hero h1 {
+        font-size: clamp(45px, 8vw, 85px);
+        line-height: 0.95;
+        margin: 25px 0;
+    }
+
+    .gradient-text {
+        background: linear-gradient(
+            90deg,
+            #ff4da6,
+            #a05cff,
+            #4bdcff
+        );
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .hero p {
+        max-width: 700px;
+        color: #aaaabb;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    /* SEARCH */
+    .controls {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 25px 30px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    #search {
+        flex: 1;
+        min-width: 250px;
+        padding: 14px 17px;
+        border-radius: 12px;
+        border: 1px solid #30303e;
+        background: #11111b;
+        color: white;
+        outline: none;
+        font-size: 14px;
+    }
+
+    #search:focus {
+        border-color: #9b5cff;
+    }
+
+    .filter-button {
+        padding: 12px 17px;
+        border-radius: 12px;
+        border: 1px solid #373344;
+        background: #15131e;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .filter-button:hover,
+    .filter-button.active {
+        background: linear-gradient(
+            90deg,
+            #e52d88,
+            #754bd9
+        );
+        border-color: transparent;
+    }
+
+    /* MAIN */
+    main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 25px 70px;
+    }
+
+    .section {
+        margin-top: 30px;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+        font-size: 27px;
+    }
+
+    .section-header span {
+        color: #8e8e9e;
+        font-size: 13px;
+    }
+
+    /* NEWS GRID */
+    .news-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    /* CARD */
+    .card {
+        cursor: pointer;
+        background: linear-gradient(
+            145deg,
+            #161620,
+            #0d0d14
+        );
+        border: 1px solid #282836;
+        border-radius: 18px;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        border-color: #63488b;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    }
+
+    .card-image {
+        height: 175px;
+        display: flex;
+        align-items: flex-end;
+        padding: 18px;
+        font-size: 22px;
+        font-weight: 900;
+        background:
+            linear-gradient(
+                135deg,
+                #321443,
+                #111b38
+            );
+    }
+
+    .card:nth-child(2n) .card-image {
+        background:
+            linear-gradient(
+                135deg,
+                #391326,
+                #202050
+            );
+    }
+
+    .card:nth-child(3n) .card-image {
+        background:
+            linear-gradient(
+                135deg,
+                #102e42,
+                #291339
+            );
+    }
+
+    .card-content {
+        padding: 18px;
+    }
+
+    .category {
+        color: #ff58a9;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+        line-height: 1.4;
+        margin: 9px 0;
+    }
+
+    .card p {
+        color: #9999aa;
+        line-height: 1.55;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .read-more {
+        color: white;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .read-more:hover {
+        color: #ff58a9;
+    }
+
+    /* EMPTY SEARCH */
+    .empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 50px;
+        color: #888899;
+    }
+
+    /* FOOTER */
+    footer {
+        border-top: 1px solid #282836;
+        text-align: center;
+        padding: 30px 20px;
+        color: #777788;
+        font-size: 13px;
+    }
+
+    footer strong {
+        color: #ff58a9;
+    }
+
+
+
+
+    /* =========================
+       MKS K WAVE VISUAL UPGRADE
+       ========================= */
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 5000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+            radial-gradient(circle at 30% 30%, rgba(255,77,166,.25), transparent 35%),
+            radial-gradient(circle at 70% 70%, rgba(72,223,255,.18), transparent 35%),
+            #07070d;
+        transition: opacity .65s ease, visibility .65s ease;
+    }
+
+    .page-loader.hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .loader-logo {
+        text-align: center;
+        animation: logoFloat 1.5s ease-in-out infinite alternate;
+    }
+
+    .loader-logo .mark {
+        width: 105px;
+        height: 105px;
+        margin: 0 auto 18px;
+        border-radius: 28px;
+        display: grid;
+        place-items: center;
+        font-size: 38px;
+        font-weight: 1000;
+        background: linear-gradient(135deg, #ff4da6, #9b5cff 55%, #48dfff);
+        box-shadow: 0 0 55px rgba(155,92,255,.45);
+    }
+
+    .loader-logo h1 {
+        font-size: clamp(34px, 8vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .loader-logo h1 span {
+        background: linear-gradient(90deg, #ff4da6, #9b5cff, #48dfff);
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .loader-logo p {
+        margin-top: 8px;
+        color: #9f9faf;
+        letter-spacing: 3px;
+        font-size: 11px;
+        text-transform: uppercase;
+    }
+
+    @keyframes logoFloat {
+        from { transform: translateY(4px) scale(.98); }
+        to { transform: translateY(-4px) scale(1); }
+    }
+
+    .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 410px;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero::before,
+    .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(3px);
+        pointer-events: none;
+    }
+
+    .hero::before {
+        width: 280px;
+        height: 280px;
+        right: 3%;
+        top: 15%;
+        background: radial-gradient(circle, rgba(255,77,166,.24), transparent 68%);
+    }
+
+    .hero::after {
+        width: 350px;
+        height: 350px;
+        right: 16%;
+        top: 3%;
+        background: radial-gradient(circle, rgba(72,223,255,.12), transparent 68%);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 18px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: white;
+        border: 1px solid #3a304a;
+        background: #11111b;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .hero-btn.primary {
+        border: 0;
+        background: linear-gradient(90deg, #e52d88, #754bd9);
+    }
+
+    .hero-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .card {
+        cursor: pointer;
+        position: relative;
+    }
+
+    .card-image {
+        position: relative;
+        overflow: hidden;
+        background-size: cover !important;
+        background-position: center !important;
+    }
+
+    .card-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(5,5,12,.8), transparent 60%);
+    }
+
+    .card-image > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .card-image .artist-label {
+        position: absolute;
+        left: 18px;
+        bottom: 18px;
+        z-index: 2;
+        text-shadow: 0 2px 15px #000;
+    }
+
+    .news-grid .card {
+        box-shadow: 0 15px 45px rgba(0,0,0,.18);
+    }
+
+    .section-kicker {
+        color: #ff58a9;
+        font-size: 11px;
+        letter-spacing: 2px;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .video-section {
+        margin-top: 70px;
+    }
+
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .video-card {
+        background: #0e0e16;
+        border: 1px solid #282836;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(0,0,0,.2);
+    }
+
+    .video-frame {
+        aspect-ratio: 16 / 9;
+        background: #05050a;
+    }
+
+    .video-frame iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+    }
+
+    .video-info {
+        padding: 15px 17px 18px;
+    }
+
+    .video-info h3 {
+        font-size: 17px;
+        line-height: 1.35;
+    }
+
+    .video-info p {
+        color: #888899;
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    .news-source {
+        color: #777788;
+        font-size: 11px;
+        margin-top: 10px;
+    }
+
+    .news-source a {
+        color: #aaaabb;
+        text-decoration: none;
+    }
+
+    .news-source a:hover {
+        color: #ff58a9;
+    }
+
+    .latest-strip {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 4px 2px 14px;
+        scrollbar-width: thin;
+    }
+
+    .news-pill {
+        min-width: 250px;
+        padding: 15px;
+        border-radius: 15px;
+        border: 1px solid #2e2940;
+        background: linear-gradient(145deg, #151024, #0e0e16);
+    }
+
+    .news-pill small {
+        color: #ff58a9;
+        font-weight: bold;
+    }
+
+    .news-pill a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        line-height: 1.4;
+        margin-top: 7px;
+    }
+
+    .social-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 60px;
+        padding: 25px;
+        border: 1px solid #292938;
+        border-radius: 20px;
+        background: linear-gradient(110deg, rgba(255,77,166,.08), rgba(72,223,255,.05));
+    }
+
+    .social-bar strong {
+        font-size: 18px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .social-links a {
+        color: #ddd;
+        text-decoration: none;
+        border: 1px solid #373344;
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: #11111b;
+        font-size: 12px;
+    }
+
+    .social-links a:hover {
+        border-color: #9b5cff;
+    }
+
+    .profile-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #171023;
+        border: 1px solid #3b3150;
+        color: #d9c8ff;
+        font-size: 11px;
+    }
+
+    /* ACCOUNT / AUTH */
+    .account-button {
+        margin-left: 20px;
+        padding: 10px 15px;
+        border: 0;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #e52d88, #754bd9);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .account-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(155,92,255,0.25);
+    }
+
+    .auth-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        padding: 20px;
+        background: rgba(0,0,0,0.8);
+        backdrop-filter: blur(9px);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .auth-modal.show {
+        display: flex;
+    }
+
+    .auth-box {
+        width: min(430px, 100%);
+        background: linear-gradient(145deg, #191326, #0d0d14);
+        border: 1px solid #3b3150;
+        border-radius: 22px;
+        padding: 30px;
+        position: relative;
+        box-shadow: 0 25px 80px rgba(0,0,0,0.6);
+    }
+
+    .auth-box h2 {
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    .auth-subtitle {
+        color: #9999aa;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 22px;
+    }
+
+    .auth-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .auth-tab {
+        flex: 1;
+        padding: 11px;
+        border: 1px solid #373344;
+        border-radius: 10px;
+        background: #11111b;
+        color: #aaaabb;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .auth-tab.active {
+        background: linear-gradient(90deg, #e52d88, #754bd9);
+        color: white;
+        border-color: transparent;
+    }
+
+    .auth-form label {
+        display: block;
+        margin: 13px 0 7px;
+        color: #cfcfda;
+        font-size: 13px;
+    }
+
+    .auth-form input {
+        width: 100%;
+        padding: 13px;
+        border-radius: 10px;
+        border: 1px solid #30303e;
+        background: #11111b;
+        color: white;
+        outline: none;
+        font-size: 14px;
+    }
+
+    .auth-form input:focus {
+        border-color: #9b5cff;
+    }
+
+    .auth-submit {
+        width: 100%;
+        margin-top: 20px;
+        padding: 13px;
+        border: 0;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #e52d88, #754bd9);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .auth-message {
+        min-height: 20px;
+        margin-top: 12px;
+        font-size: 13px;
+        color: #ff8fc7;
+        line-height: 1.4;
+    }
+
+    .auth-close {
+        position: absolute;
+        top: 13px;
+        right: 16px;
+        width: 35px;
+        height: 35px;
+        border: 1px solid #3b3150;
+        border-radius: 50%;
+        background: #15131e;
+        color: white;
+        font-size: 23px;
+        cursor: pointer;
+    }
+
+    .user-area {
+        display: none;
+        align-items: center;
+        gap: 10px;
+        margin-left: 20px;
+    }
+
+    .user-name {
+        color: #d9d9e4;
+        font-size: 13px;
+    }
+
+    .logout-button {
+        padding: 9px 12px;
+        border: 1px solid #373344;
+        border-radius: 9px;
+        background: #15131e;
+        color: white;
+        cursor: pointer;
+    }
+
+    .logout-button:hover {
+        border-color: #e52d88;
+    }
+
+    @media (max-width: 650px) {
+        .account-button {
+            margin-left: 0;
+            margin-top: 10px;
+        }
+
+        .user-area {
+            margin-left: 0;
+            margin-top: 10px;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+    }
+
+    /* STORY MODAL */
+    .story-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        padding: 30px 18px;
+        background: rgba(0,0,0,0.78);
+        backdrop-filter: blur(8px);
+        overflow-y: auto;
+    }
+
+    .story-modal.show {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .story-box {
+        width: min(760px, 100%);
+        max-height: 90vh;
+        overflow-y: auto;
+        background: linear-gradient(145deg, #171324, #0d0d14);
+        border: 1px solid #3b3150;
+        border-radius: 22px;
+        padding: 30px;
+        position: relative;
+        box-shadow: 0 25px 80px rgba(0,0,0,0.55);
+    }
+
+    .story-close {
+        position: absolute;
+        top: 14px;
+        right: 18px;
+        width: 38px;
+        height: 38px;
+        border: 1px solid #3b3150;
+        border-radius: 50%;
+        background: #15131e;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .story-close:hover {
+        background: #e52d88;
+    }
+
+    .story-meta {
+        color: #ff58a9;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .story-box h2 {
+        font-size: clamp(28px, 5vw, 42px);
+        line-height: 1.15;
+        margin-bottom: 15px;
+        padding-right: 35px;
+    }
+
+    .story-source {
+        color: #8e8e9e;
+        font-size: 13px;
+        margin-bottom: 24px;
+    }
+
+    .story-body {
+        color: #c9c9d4;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .story-body p {
+        margin-bottom: 18px;
+    }
+
+    .story-note {
+        margin-top: 25px;
+        padding: 14px 16px;
+        border-left: 3px solid #9b5cff;
+        background: #11111b;
+        color: #9999aa;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    @media (max-width: 650px) {
+        .story-box {
+            padding: 24px 20px;
+            border-radius: 18px;
+        }
+    }
+
+    /* MOBILE */
+    @media (max-width: 650px) {
+
+        nav {
+            display: none;
+        }
+
+        .hero {
+            padding-top: 55px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+        }
+
+        .hero p {
+            font-size: 16px;
+        }
+
+        .section-header {
+            align-items: flex-start;
+            gap: 10px;
+            flex-direction: column;
+        }
+    }
+</style>
+    <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#9b5cff">
+
+</head>
+
+
+<body>
+
+<!-- MKS K WAVE OPENING LOGO -->
+<div id="pageLoader" class="page-loader">
+    <div class="loader-logo">
+        <div class="mark">MKS</div>
+        <h1>MKS <span>K WAVE</span></h1>
+        <p>Your daily K-pop wave</p>
+    </div>
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header>
+
+    <div class="navbar">
+
+        <div class="logo">
+            MKS <span>K WAVE</span>
+        </div>
+
+        <nav>
+            <a href="#latest">Latest</a>
+            <a href="#trending">Trending</a>
+            <a href="#artists">Artists</a>
+            <button id="accountButton" class="account-button" onclick="openAuth()">SIGN UP / LOGIN</button>
+            <div id="userArea" class="user-area">
+                <span id="userName" class="user-name"></span>
+                <button class="logout-button" onclick="logout()">LOG OUT</button>
+            </div>
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="badge">✦ YOUR DAILY K-POP WAVE</span>
+
+        <h1>
+            Stay in the
+            <span class="gradient-text">K-WAVE.</span>
+        </h1>
+
+        <p>
+            News, comebacks, music videos, performances, artists and fandom
+            moments — all in one place.
+        </p>
+
+        <div class="hero-actions">
+            <a class="hero-btn primary" href="#latest">📰 Explore News</a>
+            <a class="hero-btn" href="#videos">▶ Watch Videos</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- =========================
+     SEARCH & FILTERS
+========================= -->
+
+<div class="controls">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search BTS, BLACKPINK, comebacks..."
+        oninput="renderNews()"
+    >
+
+    <button
+        class="filter-button active"
+        onclick="setFilter('All', this)">
+        All
+    </button>
+
+    <button
+        class="filter-button"
+        onclick="setFilter('BTS', this)">
+        BTS
+    </button>
+
+    <button
+        class="filter-button"
+        onclick="setFilter('BLACKPINK', this)">
+        BLACKPINK
+    </button>
+
+    <button
+        class="filter-button"
+        onclick="setFilter('Girl Groups', this)">
+        Girl Groups
+    </button>
+
+    <button
+        class="filter-button"
+        onclick="setFilter('Boy Groups', this)">
+        Boy Groups
+    </button>
+
+</div>
+
+
+<section class="section" style="max-width:1200px;margin:15px auto 0;padding:0 25px;">
+    <div class="section-kicker">LIVE FROM THE K-WAVE</div>
+    <div class="latest-strip">
+        <div class="news-pill">
+            <small>SEP 17, 2026</small>
+            <a href="https://www.kstartrend.com/latest" target="_blank" rel="noopener">
+                BTS Jimin's “Like Crazy” reported to pass 1 billion filtered Spotify streams
+            </a>
+        </div>
+        <div class="news-pill">
+            <small>SEP 17, 2026</small>
+            <a href="https://www.channelnewsasia.com/topic/k-pop" target="_blank" rel="noopener">
+                G-Dragon's Peaceminusone and Toy Story pop-up coming to Singapore in October
+            </a>
+        </div>
+        <div class="news-pill">
+            <small>SEP 17, 2026</small>
+            <a href="https://gulfnews.com/lifestyle/free-kwon-eunbi-and-oneus-concert-korean-food-film-and-fashion-at-dubai-k-fest-all-you-need-to-know-1.500678131" target="_blank" rel="noopener">
+                Dubai K-Fest brings K-pop, film, fashion and Korean culture together
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main>
+
+    <!-- LATEST NEWS -->
+
+    <section class="section" id="latest">
+
+        <div class="section-header">
+
+            <h2>
+                📰 Latest K-pop News
+            </h2>
+
+            <span id="today"></span>
+
+        </div>
+
+        <div
+            class="news-grid"
+            id="newsContainer">
+        </div>
+
+    </section>
+
+
+    <!-- TRENDING -->
+
+    <section class="section" id="trending">
+
+        <div class="section-header">
+
+            <h2>
+                🔥 Trending Now
+            </h2>
+
+            <span>
+                Fan-favorite topics
+            </span>
+
+        </div>
+
+        <div
+            class="news-grid"
+            id="trendingContainer">
+        </div>
+
+    </section>
+
+
+
+<!-- =========================
+     K-WAVE VIDEOS
+========================= -->
+<section class="section video-section" id="videos">
+
+    <div class="section-header">
+        <div>
+            <div class="section-kicker">WATCH NOW</div>
+            <h2>▶ K-WAVE Videos</h2>
+        </div>
+        <span>YouTube music & performances</span>
+    </div>
+
+    <div class="video-grid">
+
+        <article class="video-card">
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/gdZLi9oWNZg"
+                    title="BTS - Dynamite"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <div class="category">BTS</div>
+                <h3>BTS — Dynamite</h3>
+                <p>Official music video</p>
+            </div>
+        </article>
+
+        <article class="video-card">
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/IHNzOHi8sJs"
+                    title="BLACKPINK - DDU-DU DDU-DU"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <div class="category">BLACKPINK</div>
+                <h3>BLACKPINK — DDU-DU DDU-DU</h3>
+                <p>Official music video</p>
+            </div>
+        </article>
+
+        <article class="video-card">
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/WMweEpGlu_U"
+                    title="ENHYPEN - Drunk-Dazed"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="video-info">
+                <div class="category">K-POP</div>
+                <h3>K-pop performance spotlight</h3>
+                <p>Watch inside MKS K WAVE</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+    <!-- ARTISTS -->
+
+    <section
+        class="section"
+        id="artists">
+
+        <div class="section-header">
+
+            <h2>
+                🎤 K-pop Universe
+            </h2>
+
+            <span>
+                Explore your favorites
+            </span>
+
+        </div>
+
+        <div class="news-grid">
+
+            <article class="card">
+
+                <div class="card-image">
+                    BLACKPINK
+                </div>
+
+                <div class="card-content">
+
+                    <div class="category">
+                        GIRL GROUP
+                    </div>
+
+                    <h3>
+                        BLACKPINK
+                    </h3>
+
+                    <p>
+                        News, releases, performances and
+                        updates surrounding the members.
+                    </p>
+
+                    <a
+                        class="read-more"
+                        href="#"
+                        onclick="showMessage('BLACKPINK')">
+                        EXPLORE →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="card-image">
+                    BTS
+                </div>
+
+                <div class="card-content">
+
+                    <div class="category">
+                        BOY GROUP
+                    </div>
+
+                    <h3>
+                        BTS
+                    </h3>
+
+                    <p>
+                        Follow music releases, performances,
+                        achievements and group updates.
+                    </p>
+
+                    <a
+                        class="read-more"
+                        href="#"
+                        onclick="showMessage('BTS')">
+                        EXPLORE →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="card-image">
+                    K-POP
+                </div>
+
+                <div class="card-content">
+
+                    <div class="category">
+                        DISCOVER
+                    </div>
+
+                    <h3>
+                        New Generation
+                    </h3>
+
+                    <p>
+                        Discover rising artists and groups
+                        shaping the next K-pop era.
+                    </p>
+
+                    <a
+                        class="read-more"
+                        href="#"
+                        onclick="showMessage('New Generation')">
+                        EXPLORE →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- ACCOUNT / SIGN UP / LOGIN -->
+<div id="authModal" class="auth-modal" onclick="closeAuth(event)">
+    <div class="auth-box" onclick="event.stopPropagation()">
+        <button class="auth-close" onclick="closeAuth(event)" aria-label="Close">×</button>
+
+        <h2 id="authTitle">Join MKS K WAVE</h2>
+        <p class="auth-subtitle" id="authSubtitle">
+            Create an account to personalize your K-pop experience.
+        </p>
+
+        <div class="auth-tabs">
+            <button id="signupTab" class="auth-tab active" onclick="switchAuth('signup')">SIGN UP</button>
+            <button id="loginTab" class="auth-tab" onclick="switchAuth('login')">LOGIN</button>
+        </div>
+
+        <form id="authForm" class="auth-form" onsubmit="handleAuth(event)">
+            <label for="authName" id="nameLabel">Username</label>
+            <input id="authName" type="text" placeholder="Choose a username" required>
+
+            <label for="authEmail">Email</label>
+            <input id="authEmail" type="email" placeholder="you@example.com" required>
+
+            <label for="authPassword">Password</label>
+            <input id="authPassword" type="password" placeholder="At least 6 characters" minlength="6" required>
+
+            <button class="auth-submit" id="authSubmit" type="submit">CREATE ACCOUNT</button>
+            <div id="authMessage" class="auth-message"></div>
+        </form>
+    </div>
+</div>
+
+<!-- STORY READER -->
+<div id="storyModal" class="story-modal" onclick="closeStory(event)">
+    <div class="story-box" onclick="event.stopPropagation()">
+        <button class="story-close" onclick="closeStory(event)" aria-label="Close story">×</button>
+        <div id="storyMeta" class="story-meta"></div>
+        <div id="storyImage" class="card-image" style="height:260px;border-radius:14px;margin-bottom:20px;"></div>
+        <h2 id="storyTitle"></h2>
+        <div id="storySource" class="story-source"></div>
+        <div id="storyBody" class="story-body"></div>
+    </div>
+</div>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <strong>MKS K WAVE</strong>
+    <br><br>
+
+    Made for K-pop fans •
+    News • Music • Artists • Fandom
+
+</footer>
+
 
 <script>
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js")
-            .catch(function (error) {
-                console.error("Offline setup failed:", error);
-            });
+
+/* =========================================
+   SAMPLE NEWS DATA
+
+   Replace these with a live news API later.
+========================================= */
+
+const articles = [
+
+    {
+        artist: "BTS",
+        category: "BTS",
+        title:
+        "Jimin's 'Like Crazy' reaches a major Spotify milestone",
+
+        description:
+        "Jimin's solo track continues to attract listeners worldwide and remains an important part of his solo discography.",
+
+        source:
+        "Music News",
+        image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85"
+    },
+
+    {
+        artist: "BTS",
+        category: "Boy Groups",
+
+        title:
+        "BTS continues to make waves across global music",
+
+        description:
+        "The group remains a major focus of international K-pop coverage, music discussions and fan activity.",
+
+        source:
+        "K-pop News",
+        image: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=85"
+    },
+
+    {
+        artist: "BLACKPINK",
+        category: "BLACKPINK",
+
+        title:
+        "BLACKPINK remains a major force in global K-pop",
+
+        description:
+        "The members continue their individual activities while BLACKPINK remains one of K-pop's most internationally recognized groups.",
+
+        source:
+        "K-pop News",
+        image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=85"
+    },
+
+    {
+        artist: "JISOO",
+        category: "BLACKPINK",
+
+        title:
+        "JISOO continues expanding her solo activities",
+
+        description:
+        "JISOO's music, acting and fashion activities continue to attract attention from fans around the world.",
+
+        source:
+        "Entertainment News",
+        image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=85"
+    },
+
+    {
+        artist: "LE SSERAFIM",
+        category: "Girl Groups",
+
+        title:
+        "Girl groups continue expanding K-pop's global reach",
+
+        description:
+        "K-pop artists are increasingly appearing across music, fashion, gaming and international events.",
+
+        source:
+        "K-pop News",
+        image: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=85"
+    },
+
+    {
+        artist: "CORTIS",
+        category: "Boy Groups",
+
+        title:
+        "New-generation K-pop groups gain international attention",
+
+        description:
+        "A new wave of groups is bringing different sounds, concepts and performance styles to the K-pop scene.",
+
+        source:
+        "Music News",
+        image: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=85"
+    },
+
+    {
+        artist: "K-WAVE",
+        category: "Girl Groups",
+
+        title:
+        "K-pop festivals bring fans and Korean culture together",
+
+        description:
+        "Large-scale events continue connecting K-pop fans with music, dance, fashion and Korean culture.",
+
+        source:
+        "Culture News",
+        image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=900&q=85"
+    }
+
+];
+
+
+/* CURRENT FILTER */
+
+let currentFilter = "All";
+
+
+/* =========================================
+   SET FILTER
+========================================= */
+
+function setFilter(filter, button) {
+
+    currentFilter = filter;
+
+    const buttons =
+        document.querySelectorAll(".filter-button");
+
+    buttons.forEach(function(btn) {
+        btn.classList.remove("active");
     });
+
+    button.classList.add("active");
+
+    renderNews();
 }
+
+
+/* =========================================
+   CHECK SEARCH/FILTER
+========================================= */
+
+function matchesSearch(article) {
+
+    const search =
+        document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+    const searchableText =
+        (
+            article.artist +
+            " " +
+            article.category +
+            " " +
+            article.title +
+            " " +
+            article.description
+        ).toLowerCase();
+
+
+    const matchesText =
+        searchableText.includes(search);
+
+
+    const matchesCategory =
+        currentFilter === "All" ||
+        article.artist === currentFilter ||
+        article.category === currentFilter;
+
+
+    return matchesText && matchesCategory;
+}
+
+
+/* =========================================
+   CREATE NEWS CARD
+========================================= */
+
+function createCard(article) {
+
+    const index = articles.indexOf(article);
+
+    return `
+
+        <article class="card"
+            onclick="openStoryByIndex(${index}, event)">
+
+            <div class="card-image"
+                 style="background-image:url('${article.image || ""}')">
+
+                <div class="artist-label">
+                    ${article.artist}
+                </div>
+
+            </div>
+
+            <div class="card-content">
+
+                <div class="category">
+                    ${article.category}
+                </div>
+
+                <h3>
+                    ${article.title}
+                </h3>
+
+                <p>
+                    ${article.description}
+                </p>
+
+                <div class="news-source">
+                    ${article.source || "MKS K WAVE"}
+                </div>
+
+                <a
+                    href="#"
+                    class="read-more"
+                    onclick="openStoryByIndex(${index}, event); event.stopPropagation();">
+
+                    READ STORY →
+
+                </a>
+
+            </div>
+
+        </article>
+
+    `;
+}
+
+
+/* =========================================
+   RENDER NEWS
+========================================= */
+
+function renderNews() {
+
+    const newsContainer =
+        document.getElementById(
+            "newsContainer"
+        );
+
+    const filtered =
+        articles.filter(matchesSearch);
+
+
+    if (filtered.length === 0) {
+
+        newsContainer.innerHTML = `
+
+            <div class="empty">
+
+                <h3>
+                    No stories found
+                </h3>
+
+                <br>
+
+                Try another search.
+
+            </div>
+
+        `;
+
+    } else {
+
+        newsContainer.innerHTML =
+            filtered
+            .map(createCard)
+            .join("");
+
+    }
+
+
+    /* Trending */
+
+    const trendingContainer =
+        document.getElementById(
+            "trendingContainer"
+        );
+
+
+    trendingContainer.innerHTML =
+        articles
+        .slice(0, 3)
+        .map(createCard)
+        .join("");
+}
+
+
+
+/* =========================================
+   SIGN UP / LOGIN
+   Local demo account system
+   ========================================= */
+
+let authMode = "signup";
+
+function getAccounts() {
+    return JSON.parse(localStorage.getItem("mksKWaveAccounts") || "[]");
+}
+
+function saveAccounts(accounts) {
+    localStorage.setItem("mksKWaveAccounts", JSON.stringify(accounts));
+}
+
+function openAuth() {
+    document.getElementById("authModal").classList.add("show");
+    document.body.style.overflow = "hidden";
+    switchAuth(authMode);
+}
+
+function closeAuth(clickEvent) {
+    if (clickEvent) {
+        clickEvent.preventDefault();
+    }
+
+    document.getElementById("authModal").classList.remove("show");
+    document.body.style.overflow = "";
+    document.getElementById("authMessage").innerText = "";
+}
+
+function switchAuth(mode) {
+    authMode = mode;
+
+    const signup = mode === "signup";
+
+    document.getElementById("signupTab").classList.toggle("active", signup);
+    document.getElementById("loginTab").classList.toggle("active", !signup);
+
+    document.getElementById("authTitle").innerText =
+        signup ? "Join MKS K WAVE" : "Welcome Back";
+
+    document.getElementById("authSubtitle").innerText =
+        signup
+            ? "Create an account to personalize your K-pop experience."
+            : "Log in to continue to your MKS K WAVE account.";
+
+    document.getElementById("nameLabel").style.display =
+        signup ? "block" : "none";
+
+    document.getElementById("authName").style.display =
+        signup ? "block" : "none";
+
+    document.getElementById("authName").required = signup;
+
+    document.getElementById("authSubmit").innerText =
+        signup ? "CREATE ACCOUNT" : "LOGIN";
+
+    document.getElementById("authMessage").innerText = "";
+}
+
+function handleAuth(formEvent) {
+    formEvent.preventDefault();
+
+    const name = document.getElementById("authName").value.trim();
+    const email = document.getElementById("authEmail").value.trim().toLowerCase();
+    const password = document.getElementById("authPassword").value;
+    const message = document.getElementById("authMessage");
+
+    if (password.length < 6) {
+        message.innerText = "Password must be at least 6 characters.";
+        return;
+    }
+
+    const accounts = getAccounts();
+
+    if (authMode === "signup") {
+
+        if (!name) {
+            message.innerText = "Please choose a username.";
+            return;
+        }
+
+        if (accounts.some(account => account.email === email)) {
+            message.innerText = "An account with that email already exists. Try LOGIN.";
+            return;
+        }
+
+        accounts.push({
+            name: name,
+            email: email,
+            password: password
+        });
+
+        saveAccounts(accounts);
+
+        localStorage.setItem("mksKWaveCurrentUser", JSON.stringify({
+            name: name,
+            email: email
+        }));
+
+        
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        const loader = document.getElementById("pageLoader");
+        if (loader) loader.classList.add("hide");
+    }, 1100);
+});
+
+updateAccountUI();
+        closeAuth();
+        alert("Welcome to MKS K WAVE, " + name + "!");
+
+    } else {
+
+        const account = accounts.find(
+            account =>
+                account.email === email &&
+                account.password === password
+        );
+
+        if (!account) {
+            message.innerText = "Email or password is incorrect.";
+            return;
+        }
+
+        localStorage.setItem("mksKWaveCurrentUser", JSON.stringify({
+            name: account.name,
+            email: account.email
+        }));
+
+        updateAccountUI();
+        closeAuth();
+        alert("Welcome back, " + account.name + "!");
+    }
+}
+
+function logout() {
+    localStorage.removeItem("mksKWaveCurrentUser");
+    updateAccountUI();
+}
+
+function updateAccountUI() {
+    const currentUser = JSON.parse(
+        localStorage.getItem("mksKWaveCurrentUser") || "null"
+    );
+
+    const accountButton = document.getElementById("accountButton");
+    const userArea = document.getElementById("userArea");
+    const userName = document.getElementById("userName");
+
+    if (currentUser) {
+        accountButton.style.display = "none";
+        userArea.style.display = "flex";
+        userName.innerText = "Hi, " + currentUser.name;
+    } else {
+        accountButton.style.display = "inline-block";
+        userArea.style.display = "none";
+        userName.innerText = "";
+    }
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeAuth();
+    }
+});
+
+updateAccountUI();
+
+/* =========================================
+   STORY BUTTON
+========================================= */
+
+function openStoryByIndex(index, clickEvent) {
+
+    if (clickEvent) {
+        clickEvent.preventDefault();
+    }
+
+    const article = articles[index];
+
+    if (!article) return;
+
+    document.getElementById("storyMeta").innerText =
+        article.artist + " • " + article.category;
+
+    document.getElementById("storyImage").style.backgroundImage =
+        "url('" + (article.image || "") + "')";
+
+    document.getElementById("storyTitle").innerText =
+        article.title;
+
+    document.getElementById("storySource").innerText =
+        "Source: " + article.source;
+
+    document.getElementById("storyBody").innerHTML = `
+        <p>${article.description}</p>
+        <p>This story is part of the MKS K WAVE news collection. More detailed
+        article content can be added to this story later, or connected to a
+        live news source/API.</p>
+        <div class="story-note">
+            MKS K WAVE • Your daily K-pop wave
+        </div>
+    `;
+
+    document.getElementById("storyModal").classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeStory(clickEvent) {
+
+    if (clickEvent) {
+        clickEvent.preventDefault();
+    }
+
+    document.getElementById("storyModal").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeStory();
+    }
+});
+
+
+/* =========================================
+   ARTIST BUTTON
+========================================= */
+
+function showMessage(artist) {
+
+    event.preventDefault();
+
+    alert(
+        "MKS K WAVE\n\n" +
+        "You selected: " +
+        artist
+    );
+}
+
+
+/* =========================================
+   DATE
+========================================= */
+
+document.getElementById("today")
+.innerText =
+new Date().toLocaleDateString(
+    undefined,
+    {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    }
+);
+
+
+/* =========================================
+   START APP
+========================================= */
+
+renderNews();
+
+// Hide the opening logo after the page is ready.
+function hidePageLoader() {
+    const loader = document.getElementById("pageLoader");
+    if (loader) loader.classList.add("hide");
+}
+
+window.addEventListener("load", function () {
+    setTimeout(hidePageLoader, 900);
+});
+
+// Safety fallback so the loader can never remain stuck.
+setTimeout(hidePageLoader, 2500);
+
 </script>
 
 </body>
