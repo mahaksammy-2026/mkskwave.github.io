@@ -1493,7 +1493,53 @@ const articles = [
     }
 
 ];
+/* =========================================
+   AUTOMATIC GLOBAL K-POP NEWS
+========================================= */
 
+(async function loadLiveNews() {
+    const feed = "https://news.google.com/rss/search?q=K-pop+when%3A7d&hl=en-US&gl=US&ceid=US:en";
+
+    const url = "https://api.allorigins.win/raw?url=" + encodeURIComponent(feed);
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("News feed unavailable");
+
+        const xmlText = await response.text();
+        const xml = new DOMParser().parseFromString(xmlText, "text/xml");
+
+        const liveArticles = Array.from(xml.querySelectorAll("item"))
+            .slice(0, 30)
+            .map(item => {
+                const title = item.querySelector("title")?.textContent?.trim();
+                const link = item.querySelector("link")?.textContent?.trim();
+                const source = item.querySelector("source")?.textContent?.trim() || "Google News";
+                const date = item.querySelector("pubDate")?.textContent || "";
+
+                if (!title || !link) return null;
+
+                return {
+                    artist: "Global K-pop",
+                    category: "Global K-pop",
+                    title: title,
+                    description: "Published: " + date + ". Read the original report from its publisher.",
+                    source: source,
+                    image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85",
+                    url: link
+                };
+            })
+            .filter(Boolean);
+
+        if (!liveArticles.length) throw new Error("No headlines found");
+
+        articles.splice(0, articles.length, ...liveArticles);
+        renderNews();
+
+    } catch (error) {
+        console.log("Live news temporarily unavailable:", error);
+    }
+})();
 
 /* CURRENT FILTER */
 
