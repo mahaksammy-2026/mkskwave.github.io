@@ -1953,7 +1953,15 @@ window.addEventListener("load", function () {
 
 // Safety fallback so the loader can never remain stuck.
 setTimeout(hidePageLoader, 2500);
-
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js")
+            .catch(function (error) {
+                console.error("Offline setup failed:", error);
+            });
+    });
+}
 </script>
 
 </body>
