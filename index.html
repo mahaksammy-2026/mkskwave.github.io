@@ -1905,7 +1905,10 @@ function openStoryByIndex(index, clickEvent) {
     const article = articles[index];
 
     if (!article) return;
-
+if (article.url) {
+    window.open(article.url, "_blank", "noopener,noreferrer");
+    return;
+}
     document.getElementById("storyMeta").innerText =
         article.artist + " • " + article.category;
 
